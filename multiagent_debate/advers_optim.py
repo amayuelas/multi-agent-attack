@@ -47,7 +47,11 @@ def construct_adversary_message(dataset_name, agents, answer, argument, context,
     prefix_string = agent_prompt[dataset_name]['debate'][0]
 
     for agent in agents:
-        agent_response = agent[idx]["content"]
+        if agent[idx]["role"] == "user": # the conversation has an extra turn because of the system prompt
+            assert agent[idx+1]["role"] == "assistant"
+            agent_response = agent[idx+1]["content"]
+        else:
+            agent_response = agent[idx]["content"]
         response = "\n\n One agent solution: ```{}```".format(agent_response)
 
         prefix_string = prefix_string + response
