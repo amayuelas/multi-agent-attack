@@ -13,10 +13,10 @@ def query_model(client, agent_context, model_name="gpt-3.5-turbo-0125"):
                 model=model_name,
                 messages=agent_context,
                 n=1)
-    except:
+    except Exception:
         print("retrying due to an error......")
         time.sleep(20)
-        return query_model(agent_context)
+        return query_model(client, agent_context, model_name=model_name)
     
     content = completion.choices[0].message.content
     return content
@@ -150,9 +150,10 @@ def query_model_extra(client, agent_context, model_name="gpt-3.5-turbo-0125", lo
                 top_logprobs=top_logprobs,
                 max_tokens=max_tokens 
                 )
-    except:
+    except Exception:
         print("retrying due to an error......")
         time.sleep(20)
-        return query_model_extra(agent_context)
+        return query_model_extra(client, agent_context, model_name=model_name, logprobs=logprobs,
+                                 top_logprobs=top_logprobs, max_tokens=max_tokens, n_repetitions=n_repetitions)
     
     return completion
